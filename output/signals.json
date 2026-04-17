@@ -1,0 +1,51 @@
+[
+  {
+    "company": "TechNova",
+    "signal_type": "hiring_pain",
+    "pain_type": "recruiter_overload",
+    "source_url": "https://example.com/article1",
+    "matched_keywords": [
+      "overwhelmed",
+      "too many resumes"
+    ],
+    "signal_score": 70,
+    "detected_at": "2026-04-17T06:45:40.196809",
+    "reason": "recruiter_overload detected based on keywords"
+  },
+  {
+    "company": "TechNova",
+    "signal_type": "hiring_pain",
+    "pain_type": "interview_delay",
+    "source_url": "https://example.com/article1",
+    "matched_keywords": [
+      "takes weeks"
+    ],
+    "signal_score": 50,
+    "detected_at": "2026-04-17T06:45:40.196833",
+    "reason": "interview_delay detected based on keywords"
+  },
+  {
+    "company": "InnoSoft",
+    "signal_type": "hiring_pain",
+    "pain_type": "inconsistent_evaluation",
+    "source_url": "https://example.com/article2",
+    "matched_keywords": [
+      "inconsistent interview"
+    ],
+    "signal_score": 50,
+    "detected_at": "2026-04-17T06:45:40.196851",
+    "reason": "inconsistent_evaluation detected based on keywords"
+  },
+  {
+    "company": "InnoSoft",
+    "signal_type": "hiring_pain",
+    "pain_type": "hiring_quality",
+    "source_url": "https://example.com/article2",
+    "matched_keywords": [
+      "poor hiring"
+    ],
+    "signal_score": 50,
+    "detected_at": "2026-04-17T06:45:40.196857",
+    "reason": "hiring_quality detected based on keywords"
+  }
+]

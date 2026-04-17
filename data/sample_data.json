@@ -1,0 +1,12 @@
+[
+  {
+    "company": "TechNova",
+    "url": "https://example.com/article1",
+    "content": "Our hiring process is very slow and takes weeks. Recruiters are overwhelmed with too many resumes."
+  },
+  {
+    "company": "InnoSoft",
+    "url": "https://example.com/article2",
+    "content": "We are facing inconsistent interview evaluations and poor hiring quality."
+  }
+]
