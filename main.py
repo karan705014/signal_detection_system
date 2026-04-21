@@ -6,7 +6,7 @@ import json
 INPUT_FILE = "data/sample_data.json"
 OUTPUT_FILE = "output/signals.json"
 
-def run():
+def run(return_data=False):
     data = load_local_data(INPUT_FILE)
     all_signals = []
 
@@ -18,11 +18,11 @@ def run():
         signals = detect_hiring_pain(company, url, text)
         all_signals.extend(signals)
 
-    # save to JSON file
+    # save
     with open(OUTPUT_FILE, "w") as f:
         json.dump(all_signals, f, indent=2)
 
     print("Signals saved to output/signals.json")
 
-if __name__ == "__main__":
-    run()
+    if return_data:
+        return all_signals

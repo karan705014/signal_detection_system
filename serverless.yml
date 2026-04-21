@@ -1,0 +1,19 @@
+service: hiring-signal-detector
+
+provider:
+  name: aws
+  runtime: python3.10
+
+plugins:
+  - serverless-offline
+
+functions:
+  detectSignals:
+    handler: handler.detect_signals
+    events:
+      - http:
+          path: detect
+          method: get
+      - http:
+          path: detect
+          method: post

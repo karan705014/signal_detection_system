@@ -8,10 +8,11 @@ This project detects hiring-related operational pain signals from public or samp
 
 ## Features
 
-* Modular and serverless-style architecture
+* Modular architecture (signals, utils, main)
 * Rule-based signal detection
-* Hiring pain classification (e.g., recruiter overload, interview delay)
-* JSON output generation
+* Hiring pain classification (recruiter overload, interview delay, etc.)
+* Structured JSON output
+* Serverless-compatible execution
 
 ---
 
@@ -21,6 +22,8 @@ This project detects hiring-related operational pain signals from public or samp
 signal_detection_project/
 │
 ├── main.py
+├── handler.py
+├── serverless.yml
 ├── config.py
 ├── data/
 ├── signals/
@@ -50,18 +53,44 @@ venv\Scripts\activate
 pip install requests beautifulsoup4
 ```
 
+4. Install Serverless Framework:
+
+```
+npm install -g serverless
+```
+
 ---
 
 ## How to Run
+
+### Option 1: Run as Python Script
 
 ```
 python main.py
 ```
 
-Output will be saved in:
+---
+
+### Option 2: Run using Serverless Framework (Required)
 
 ```
-output/signals.json
+serverless invoke local -f detectSignals
+```
+
+This simulates AWS Lambda execution locally.
+
+---
+
+### Optional: Run as API (Serverless Offline)
+
+```
+serverless offline
+```
+
+Access API:
+
+```
+http://localhost:3000/detect
 ```
 
 ---
@@ -76,6 +105,16 @@ data/sample_data.json
 
 ---
 
+## Output
+
+Generated signals are saved in:
+
+```
+output/signals.json
+```
+
+---
+
 ## Output Format
 
 Each detected signal includes:
@@ -83,6 +122,7 @@ Each detected signal includes:
 * company
 * signal_type
 * pain_type
+* source_url
 * matched_keywords
 * signal_score
 * detected_at
@@ -94,26 +134,33 @@ Each detected signal includes:
 
 * Python 3
 * JSON
-* Modular architecture
+* Serverless Framework
+* Modular backend architecture
 
+---
 
 ## Design Explanation
 
 ### Data Ingestion
 
-The system uses sample JSON data as the input source. The data is loaded using a dedicated fetcher module, ensuring separation of concerns. This approach allows easy extension to RSS feeds or public web pages in the future.
+The system uses sample JSON data as the input source. The data is loaded using a dedicated fetcher module, ensuring separation of concerns. This approach allows easy extension to RSS feeds or public web pages.
 
 ---
 
 ### Parsing Logic
 
-Text data is cleaned using a parser module that normalizes text by converting it to lowercase and removing unnecessary whitespace. This ensures consistent keyword matching.
+Text data is cleaned using a parser module that normalizes text by converting it to lowercase and removing unnecessary whitespace.
 
 ---
 
 ### Signal Detection
 
-A rule-based approach is used to detect hiring pain signals. Predefined keyword sets are mapped to different pain categories such as recruiter overload, interview delays, inconsistent evaluation, and hiring quality issues.
+A rule-based approach is used to detect hiring pain signals. Predefined keyword sets are mapped to different pain categories such as:
+
+* recruiter overload
+* interview delays
+* inconsistent evaluation
+* hiring quality issues
 
 ---
 
@@ -125,20 +172,34 @@ Signal strength is calculated based on the number of matched keywords. A base sc
 
 ### Output Generation
 
-Detected signals are stored in a structured JSON format. This makes the output machine-readable and easy to integrate with downstream systems.
+Detected signals are stored in structured JSON format, making them machine-readable and easy to integrate with downstream systems.
 
 ---
 
 ### Assumptions
 
 * Input text contains relevant hiring-related content
-* Keyword-based detection is sufficient for initial signal extraction
+* Keyword-based detection is sufficient for MVP
 * No external APIs are required
 
 ---
 
 ### Limitations
 
-* Rule-based system may miss context or nuanced meanings
-* Limited to predefined keywords
-* No real-time data ingestion implemented
+* Rule-based system may miss context or nuanced meaning
+* Dependent on predefined keywords
+* No real-time ingestion implemented
+
+---
+
+### Future Improvements
+
+* Integration with RSS feeds and real-time data sources
+* NLP-based semantic signal detection
+* Deployment using AWS Lambda + event triggers
+
+---
+
+## Conclusion
+
+The system is designed using a modular and serverless-compatible architecture. It can be executed locally using the Serverless Framework and extended for real-time scalable processing.

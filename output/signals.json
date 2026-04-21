@@ -9,7 +9,7 @@
       "too many resumes"
     ],
     "signal_score": 70,
-    "detected_at": "2026-04-17T06:45:40.196809",
+    "detected_at": "2026-04-21T14:07:59.947643",
     "reason": "recruiter_overload detected based on keywords"
   },
   {
@@ -21,7 +21,7 @@
       "takes weeks"
     ],
     "signal_score": 50,
-    "detected_at": "2026-04-17T06:45:40.196833",
+    "detected_at": "2026-04-21T14:07:59.947681",
     "reason": "interview_delay detected based on keywords"
   },
   {
@@ -33,7 +33,7 @@
       "inconsistent interview"
     ],
     "signal_score": 50,
-    "detected_at": "2026-04-17T06:45:40.196851",
+    "detected_at": "2026-04-21T14:07:59.947714",
     "reason": "inconsistent_evaluation detected based on keywords"
   },
   {
@@ -45,7 +45,44 @@
       "poor hiring"
     ],
     "signal_score": 50,
-    "detected_at": "2026-04-17T06:45:40.196857",
+    "detected_at": "2026-04-21T14:07:59.947727",
+    "reason": "hiring_quality detected based on keywords"
+  },
+  {
+    "company": "HireX Solutions",
+    "signal_type": "hiring_pain",
+    "pain_type": "recruiter_overload",
+    "source_url": "https://example.com/article3",
+    "matched_keywords": [
+      "overwhelmed",
+      "high volume hiring"
+    ],
+    "signal_score": 70,
+    "detected_at": "2026-04-21T14:07:59.947749",
+    "reason": "recruiter_overload detected based on keywords"
+  },
+  {
+    "company": "HireX Solutions",
+    "signal_type": "hiring_pain",
+    "pain_type": "interview_delay",
+    "source_url": "https://example.com/article3",
+    "matched_keywords": [
+      "delayed interviews"
+    ],
+    "signal_score": 50,
+    "detected_at": "2026-04-21T14:07:59.947761",
+    "reason": "interview_delay detected based on keywords"
+  },
+  {
+    "company": "TalentBridge",
+    "signal_type": "hiring_pain",
+    "pain_type": "hiring_quality",
+    "source_url": "https://example.com/article4",
+    "matched_keywords": [
+      "bad hires"
+    ],
+    "signal_score": 50,
+    "detected_at": "2026-04-21T14:07:59.947792",
     "reason": "hiring_quality detected based on keywords"
   }
 ]

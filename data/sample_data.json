@@ -8,5 +8,15 @@
     "company": "InnoSoft",
     "url": "https://example.com/article2",
     "content": "We are facing inconsistent interview evaluations and poor hiring quality."
+  },
+  {
+    "company": "HireX Solutions",
+    "url": "https://example.com/article3",
+    "content": "Our team is struggling with delayed interviews and high volume hiring. Recruiters are overwhelmed and cannot manage the pipeline."
+  },
+  {
+    "company": "TalentBridge",
+    "url": "https://example.com/article4",
+    "content": "We are seeing bad hires due to lack of structured interviews and inconsistent evaluation process."
   }
 ]
